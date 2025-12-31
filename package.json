@@ -1,0 +1,10 @@
+{
+  "name": "trust-vc-prototype",
+  "private": true,
+  "workspaces": [
+    "contracts",
+    "apps/issuer",
+    "apps/verifier",
+    "services/accumulator"
+  ]
+}

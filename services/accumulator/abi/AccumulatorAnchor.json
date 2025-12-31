@@ -1,0 +1,44 @@
+{
+  "abi": [
+    {
+      "type": "function",
+      "name": "updateState",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        {
+          "name": "stateHash_",
+          "type": "bytes32"
+        },
+        {
+          "name": "epoch_",
+          "type": "uint64"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "stateHash",
+      "stateMutability": "view",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "epoch",
+      "stateMutability": "view",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint64"
+        }
+      ]
+    }
+  ]
+}

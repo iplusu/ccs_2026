@@ -1,0 +1,149 @@
+{
+  "abi": [
+    {
+      "type": "function",
+      "name": "propose",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        {
+          "name": "callData",
+          "type": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "id",
+          "type": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "approve",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "execute",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "uint256"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "getIssuer",
+      "stateMutability": "view",
+      "inputs": [
+        {
+          "name": "issuerIdHash",
+          "type": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "exists",
+          "type": "bool"
+        },
+        {
+          "name": "status",
+          "type": "uint8"
+        },
+        {
+          "name": "issuerId",
+          "type": "string"
+        },
+        {
+          "name": "metadataURI",
+          "type": "string"
+        },
+        {
+          "name": "keyCount",
+          "type": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "getKeyAt",
+      "stateMutability": "view",
+      "inputs": [
+        {
+          "name": "issuerIdHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "idx",
+          "type": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "key",
+          "type": "address"
+        },
+        {
+          "name": "validFrom",
+          "type": "uint64"
+        },
+        {
+          "name": "validUntil",
+          "type": "uint64"
+        },
+        {
+          "name": "revoked",
+          "type": "bool"
+        },
+        {
+          "name": "revokedAt",
+          "type": "uint64"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "isActiveIssuer",
+      "stateMutability": "view",
+      "inputs": [
+        {
+          "name": "issuerIdHash",
+          "type": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "isMember",
+      "stateMutability": "view",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ]
+    }
+  ]
+}

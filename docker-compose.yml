@@ -1,0 +1,104 @@
+services:
+  chain-node1:
+    build: ./chain
+    container_name: chain-node1
+    environment:
+      - NODE_ID=1
+    ports:
+      - "8545:8545"
+      - "8546:8546"
+    volumes:
+      - chain_data_1:/data
+      - ./shared:/shared
+    networks: [trustnet]
+
+  chain-node2:
+    build: ./chain
+    container_name: chain-node2
+    environment:
+      - NODE_ID=2
+      - HTTP_PORT=8545
+      - WS_PORT=8546
+    volumes:
+      - chain_data_2:/data
+      - ./shared:/shared
+    networks: [trustnet]
+    depends_on: [chain-node1]
+
+  chain-node3:
+    build: ./chain
+    container_name: chain-node3
+    environment:
+      - NODE_ID=3
+    volumes:
+      - chain_data_3:/data
+      - ./shared:/shared
+    networks: [trustnet]
+    depends_on: [chain-node1]
+
+  deployer:
+    build: ./contracts
+    container_name: contracts-deployer
+    environment:
+      - RPC_URL=http://chain-node1:8545
+      - MEMBER1_PRIVKEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+      - MEMBER2_PRIVKEY=0x59c6995e998f97a5a0044966f094538e7c0b6f6a4e7c2b8b0b84d1a7c4c4b8e1
+    volumes:
+      - ./shared:/app/shared
+    networks: [trustnet]
+    depends_on: [chain-node1]
+
+  accumulator:
+    build: ./services/accumulator
+    container_name: accumulator
+    environment:
+      - RPC_URL=http://chain-node1:8545
+      - ADDRESSES_PATH=/shared/addresses.json
+      - ACCUMULATOR_PRIVKEY=0x59c6995e998f97a5a0044966f094538e7c0b6f6a4e7c2b8b0b84d1a7c4c4b8e1
+      - PORT=4000
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./shared:/shared
+    networks: [trustnet]
+    depends_on: [deployer]
+
+  issuer:
+    build: ./apps/issuer
+    container_name: issuer
+    environment:
+      - RPC_URL=http://chain-node1:8545
+      - ADDRESSES_PATH=/shared/addresses.json
+      - ISSUER_ID=did:example:university-x
+      - ISSUER_PRIVKEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+      - ACCUMULATOR_URL=http://accumulator:4000
+      - PORT=3001
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./shared:/shared
+    networks: [trustnet]
+    depends_on: [deployer, accumulator]
+
+  verifier:
+    build: ./apps/verifier
+    container_name: verifier
+    environment:
+      - RPC_URL=http://chain-node1:8545
+      - ADDRESSES_PATH=/shared/addresses.json
+      - ACCUMULATOR_URL=http://accumulator:4000
+      - PORT=3002
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./shared:/shared
+    networks: [trustnet]
+    depends_on: [deployer, accumulator]
+
+networks:
+  trustnet:
+
+volumes:
+  chain_data_1:
+  chain_data_2:
+  chain_data_3:

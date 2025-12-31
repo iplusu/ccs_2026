@@ -1,0 +1,19 @@
+{
+  "chainId": 1337,
+  "rpcUrl": "http://chain-node1:8545",
+  "issuer": {
+    "issuerId": "did:example:university-x",
+    "issuerIdHash": "0x13cd467892c96c2044297432f27981407424f082cefae7177aa3439c09a64e84",
+    "issuerKey": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  },
+  "contracts": {
+    "TrustRegistry": "0xCD8a1C3ba11CF5ECfa6267617243239504a98d90",
+    "CredentialStatus": "0xFD471836031dc5108809D173A067e8486B9047A3",
+    "AccumulatorAnchor": "0xcbEAF3BDe82155F56486Fb5a1072cb8baAf547cc"
+  },
+  "consortiumMembers": [
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "0xC23a04D7bdED123283A95072E5f03280015f3FF2",
+    "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+  ]
+}

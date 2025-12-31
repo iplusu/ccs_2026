@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://www.w3.org/2018/credentials/v1"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "UniversityCredential"
+  ],
+  "issuer": "did:example:university-x",
+  "issuanceDate": "2025-12-30T18:38:59.612Z",
+  "credentialSubject": {
+    "id": "did:example:holder-1",
+    "name": "Student One",
+    "degree": "MS Computer Science"
+  },
+  "credentialStatus": {
+    "type": "OnChainStatus",
+    "contract": "0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1",
+    "credHash": "0x217f17a2699415286312c83734ec19f1e54ccf6bfaa894383818ddbddc68add0"
+  },
+  "proof": {
+    "type": "EthSign",
+    "created": "2025-12-30T18:38:59.678Z",
+    "proofPurpose": "assertionMethod",
+    "verificationMethod": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "signature": "0x693a4795ea6c7854f1c6291793cfbb1f25cf6169f004e533edf75b8713b1100459b08f52e9a27ec85c22a4b7158c15ab610cef74d3edad8452aba73067bfbe9a1c"
+  }
+}
